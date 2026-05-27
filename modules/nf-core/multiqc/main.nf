@@ -50,10 +50,12 @@ process MULTIQC {
     """
 
     stub:
+    def prefix = task.ext.prefix ?: "${meta.model}_multiqc_report"
     """
-    mkdir multiqc_data
-    mkdir multiqc_plots
-    touch multiqc_report.html
+    mkdir ${prefix}_data
+    touch ${prefix}_data/.stub
+    mkdir ${prefix}_plots
+    touch ${prefix}.html
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
